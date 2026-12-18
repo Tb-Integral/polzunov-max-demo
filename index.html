@@ -213,8 +213,8 @@ body{grid-template-columns:minmax(0,1fr)}
 <div class="fine" id="debugHint">Режим, источник и время ответа. Видны только в демо.</div>
 <label class="switch"><input type="checkbox" id="offline">Имитировать сбой ИИ</label>
 <div class="meter"><div>Запросы к ИИ<b id="count">0</b></div><div>Оценка ИИ<b>0 ₽</b></div></div>
-<p class="fine">Бесплатная модель на 18.12.2026. Счётчик ведётся в этой вкладке. Кнопки работают без ИИ.</p>
-<p class="fine">Только учебные вопросы. Не пишите личные данные. В режимах ИИ вопрос поступает на сервер Cloud.ru. Модель получает слова из словаря.</p>
+<p class="fine">В сутки до 30 запросов к ИИ на браузер и 500 на всех. Сброс в 00:00 по Екатеринбургу. Счётчик выше — для этой вкладки. Кнопки работают без ИИ.</p>
+<p class="fine">Только учебные вопросы. Не пишите личные данные. Для лимита браузер сохраняет случайный код. Вопрос и код получает сервер Cloud.ru. Модель видит слова из словаря.</p>
 </div></aside>
 
 </div>
@@ -384,6 +384,23 @@ let mode=1,last='',context='',pending=false,run=0,total=0,controller
 const aside=document.querySelector('aside'),mobile=matchMedia('(max-width:870px)')
 const offline=get('offline'),again=get('again')
 const diagnostics=get('diagnostics')
+function quotaBrowser(){
+ const name='ugkp-demo-browser'
+ try{
+  let id=localStorage.getItem(name)
+  if(!/^[a-f0-9]{32}$/.test(id||'')){
+   id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
+   localStorage.setItem(name,id)
+  }
+  return id
+ }catch{return ''}
+}
+const quotaMessages={
+ personal:'Сегодня в этом браузере использованы все 30 запросов к ИИ.',
+ global:'Сегодня в демо использованы все 500 запросов к ИИ.',
+ storage:'Сейчас ИИ недоступен.',
+ browser:'Для ИИ разрешите хранение данных сайта и обновите страницу.'
+}
 diagnostics.checked=false
 diagnostics.onchange=()=>{
  const atEnd=feed.scrollHeight-feed.clientHeight-feed.scrollTop<4
@@ -448,6 +465,7 @@ function show(text,actions=[],info='',opts=null){
  const delta=el.getBoundingClientRect().top-feed.getBoundingClientRect().top
  if(delta<0)feed.scrollTop+=delta-8
  if(feed.childElementCount>100)for(let i=0;i<20;i++)feed.children[1]?.remove()
+ return el
 }
 const mainIds=['study','docs','dates','scores','money','dorm','other','contact']
 const menuButton=['Главное меню',()=>home(false),'wide']
@@ -468,7 +486,7 @@ function topic(id,info='Кнопка · справочник',custom=''){
  const follow=({docs:['apply','dates'],dates:['docs','apply'],money:['scores','docs'],scores:['money','docs'],contact:['branches','remote'],dorm:['contact','branches'],apply:['docs','dates'],rank:['scores','contact']})[id]||['money','scores']
  const a=follow.map(entry)
  if(['study','money','scores','it','remote','branches'].includes(id))a.unshift(pickButton)
- show(archive+'\n'+(custom||cards[id])+'\n'+source,[...a,menuButton],info,{id,custom})
+ return show(archive+'\n'+(custom||cards[id])+'\n'+source,[...a,menuButton],info,{id,custom})
 }
 const fields=['base','city','form','budget','topic']
 const questions=['После какого класса поступаете?','Где хотите учиться?','Как хотите учиться?','Рассматриваете платное обучение?','Что вам интересно?']
@@ -526,7 +544,7 @@ async function ask(q,typed=false){
  again.textContent='Повторить вопрос'
  again.title=q
  const local=match(s)
- let nextCode='',id=local,origin='Справочник',custom=''
+ let nextCode='',id=local,origin='Справочник',custom='',notice=''
  const needs=mode>1||(mode===1&&!local)
  if(needs&&offline.checked)origin='Сбой ИИ (тест) · справочник'
  if(needs&&!offline.checked){
@@ -534,14 +552,17 @@ async function ask(q,typed=false){
   controller=new AbortController()
   const timer=setTimeout(()=>controller.abort(),21000)
   try{
-   const r=await fetch('https://ugkp-demo-api.containerapps.ru/classify',{method:'POST',headers:{'X-Pilot':'stand4'},body:JSON.stringify({mode,q,context:mode===3?context:''}),signal:controller.signal})
+   const r=await fetch('https://ugkp-demo-api.containerapps.ru/classify',{method:'POST',headers:{'X-Pilot':'stand4'},body:JSON.stringify({mode,q,browser:quotaBrowser(),context:mode===3?context:''}),signal:controller.signal})
    if(!r.ok)throw Error()
    const v=await r.json()
+   if(Object.hasOwn(quotaMessages,v.reason)){
+    notice=quotaMessages[v.reason]+(['personal','global'].includes(v.reason)?' Лимит обновится в 00:00 по Екатеринбургу.':'')+' Справочник работает.'
+   }
    if(v.called)total++
    get('count').textContent=String(total)
    if(v.answer&&mode===3){custom=v.answer;nextCode=v.code;origin='GigaChat · ответ ИИ, проверьте факты';id=v.id||id}
    else if(v.id&&Object.hasOwn(cards,v.id)){id=v.id;origin='GigaChat выбрал тему · справочник'}
-   else origin=({limit:'Пауза или лимит ИИ',skip:'Нет слов для ИИ',busy:'ИИ занят',none:'Тема не определена',reject:'Ответ ИИ не подтверждён'})[v.reason]||'ИИ недоступен'
+   else origin=({personal:'Личный лимит',global:'Общий лимит',limit:'Пауза или лимит ИИ',skip:'Нет слов для ИИ',busy:'ИИ занят',none:'Тема не определена',reject:'Ответ ИИ не подтверждён'})[v.reason]||'ИИ недоступен'
    if(!custom&&!v.id)origin+=' · справочник'
   }catch{origin='Нет связи с ИИ · справочник'}
   finally{clearTimeout(timer);wait.remove()}
@@ -549,7 +570,13 @@ async function ask(q,typed=false){
  if(i!==run)return
  pending=false;state()
  if(/2027|следующ.*год/.test(s)){id='year';custom='';origin=needs&&!offline.checked?'Справочник · проверка года':'Справочник'}
- topic(id,modes[mode][0]+' · '+origin+' · '+((performance.now()-t)/1000).toFixed(2).replace('.',',')+' с',custom);if(nextCode)context=nextCode
+ const answerEl=topic(id,modes[mode][0]+' · '+origin+' · '+((performance.now()-t)/1000).toFixed(2).replace('.',',')+' с',custom);if(nextCode)context=nextCode
+ if(notice){
+  const el=answerEl
+  el.prepend(element('p','note',notice))
+  el.scrollIntoView({block:'nearest'})
+  if(el.getBoundingClientRect().top<feed.getBoundingClientRect().top)el.scrollIntoView({block:'start'})
+ }
 }
 function reset(){
  run++;controller?.abort();last='';context='';pending=false;input.value='';again.title='';state()
