@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Приёмная комиссия · УГК им. Ползунова · Демо чата</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.38 'Segoe UI',Arial,sans-serif;color:#142335;background:#e8eef5;--blue:#1257cc}
+body{margin:0;display:grid;place-items:center;height:100vh;height:100dvh;background:linear-gradient(125deg,#dce7f3,#f3f6fa 48%,#e0e9f4)}
+main{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;width:min(860px,96%);height:calc(100% - 44px);max-height:1050px;background:white;border-radius:22px;box-shadow:0 12px 64px #0f33641c,0 1px 5px #14355a15}
+header,footer,.row{display:flex;align-items:center}
+header{padding:13px 22px;gap:12px;box-shadow:0 1px 4px #0d306817;z-index:2}
+.avatar{flex:none;width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#38b9fd,#2665f3 60%,#6049df);color:white;display:grid;place-items:center}
+h1{font-size:18px;line-height:1.2;font-weight:650;margin:0 0 2px}
+.sub{font-size:14px;color:#526477}
+.badge{margin-left:auto;background:#edf3ff;color:#2459aa;font-size:13px;font-weight:600;padding:5px 11px;border-radius:20px;white-space:nowrap}
+button,a{touch-action:manipulation;transition:background .16s,box-shadow .16s,transform .15s,color .15s}
+button{color:inherit;cursor:pointer;background:none;border:0;font:inherit;padding:0;min-height:44px}
+.icon{display:grid;place-items:center;min-width:44px;border-radius:50%;color:#52657e}
+svg{display:block;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;pointer-events:none}
+:focus-visible{outline:3px solid #082c83;outline-offset:2px}
+.wall{position:relative;background:radial-gradient(ellipse at 5% 80%,#c6f0ed,transparent 65%),radial-gradient(ellipse at 95% 22%,#dfdafa,transparent 70%),#cce2fb;min-height:0}
+#paper{position:absolute;inset:0;color:#416d9e;opacity:.135}
+#feed{position:absolute;inset:0;overscroll-behavior:contain;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#46608655 transparent;padding:18px 5% 22px}
+.today{width:max-content;margin:0 auto 15px;background:#48668bdb;font-size:13px;font-weight:500;line-height:24px;color:white;border-radius:18px;padding:0 13px}
+.bubble{position:relative;background:#fff;box-shadow:0 1px 2px #22374920;width:fit-content;max-width:min(91%,505px);border-radius:18px 18px 18px 5px;margin:9px 0;padding:13px 16px 10px;overflow-wrap:anywhere;white-space:pre-line}
+.bubble:after{content:'';display:block;clear:both}
+.out{background:#d9ffdb;border-radius:18px 18px 5px 18px;margin-left:auto}
+time{float:right;font-size:12px;line-height:18px;color:#606e7f;margin:6px 0 -3px 14px;white-space:nowrap}
+.out time{color:#246644}
+strong{font-weight:650}
+a{color:#0755bc;text-underline-offset:3px;text-decoration-thickness:1px}
+.bubble a{display:inline-block;padding:3px 0}
+#choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:min(91%,505px);margin-top:5px}
+#choices button{border-radius:11px;background:#ffffffed;font-size:15px;font-weight:600;padding:8px 4px;color:#1354b7;box-shadow:0 1px 2px #15305916;overflow-wrap:anywhere}
+#choices button:first-child{color:#fff;background:#2465dc}
+footer{padding:12px 20px max(12px,env(safe-area-inset-bottom));gap:10px;box-shadow:0 -1px 4px #1e34550d;z-index:1}
+#topics{display:flex;align-items:center;justify-content:center;gap:6px;background:#e9f2ff;color:#114fb4;border-radius:23px;padding:0 15px;font-weight:600;font-size:15px}
+textarea{display:block;resize:none;flex:1;min-width:0;background:#f0f3f7;border:1px solid transparent;border-radius:23px;padding:11px 17px;font:inherit;line-height:22px;height:46px;max-height:110px;color:inherit}
+textarea::placeholder{color:#59697d}
+textarea:focus{border-color:#5389ed;background:#f8fbff;outline:2px solid #cbdefe;outline-offset:0}
+#send{background:#2262dd;color:white;width:46px;height:46px}
+#send:disabled{background:#e2ebfa;color:#576f94;cursor:default}
+#send svg{transform:translateX(-1px)}
+dialog{border:none;border-radius:20px;padding:24px;max-width:min(390px,92vw);color:inherit;box-shadow:0 12px 50px #12294f33}
+dialog::backdrop{background:#192d485c}
+dialog p{margin:10px 0 17px}
+.row{justify-content:end;gap:8px}
+.row button{padding:0 14px;border-radius:14px;color:var(--blue);font-weight:600}
+#clear{background:#175dd2;color:white}
+@media(hover:hover){
+ #choices button:hover,#topics:hover,.icon:not(#send):hover,.row button:hover{background:#e0edff;box-shadow:0 2px 6px #113f741c}
+ #choices button:first-child:hover,#clear:hover,#send:enabled:hover{background:#124cb8}
+ a:hover{color:#003187}
+}
+button:enabled:active{transform:scale(.965);filter:brightness(.91)}
+@keyframes arrive{from{opacity:.25;transform:translateY(7px)}}
+.fresh{animation:arrive .19s ease-out}
+@media(max-width:740px),(max-height:650px){main{width:100%;height:100%;border-radius:0;max-height:none}header{padding:9px 12px;gap:8px}h1{font-size:16px}.sub{font-size:13px}.avatar{height:40px;width:40px}.badge{font-size:12px;padding:4px 8px}footer{gap:7px;padding:9px 10px max(9px,env(safe-area-inset-bottom))}#feed{padding:12px 12px 16px}.bubble{max-width:96%;padding:11px 13px 9px}#choices{width:96%}#choices button{font-size:14px}#topics{padding:0 11px}.today{margin-bottom:10px}}
+@media(max-width:490px){.badge{display:none}header .icon{margin-left:auto}#topics{width:44px;padding:0}#topics span{display:none}.bubble,#choices{max-width:100%;width:fit-content}#choices{width:100%}.out{max-width:90%}}
+@media(max-width:360px){h1{font-size:15px}.sub{font-size:12px}#choices button{font-size:13px}header{gap:6px;padding:7px 8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}button:enabled:active{transform:none}}
+.bubble a{min-height:44px;padding:11px 0}
+footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#more{display:none}
+@media(max-height:730px){
+ #feed{padding-top:8px}.today{display:none}
+ .bubble{margin:4px 0;font-size:15px;line-height:1.28;padding:9px 12px 3px}
+ #choices:not(.expanded) button:nth-child(n+5):not(#more){display:none}
+ #more{display:block;grid-column:span 2}
+}
+</style>
+</head>
+<body>
+<main aria-label="Демонстрация чата MAX">
+<header>
+<div class="avatar"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 12 16 5l14 7-14 7z" fill="#fff"/><path d="M7 17v5q9 7 18 0v-5M29 13v8" stroke-width="2.2"/></svg></div>
+<div><h1>Приёмная комиссия</h1><div class="sub">УГК им. Ползунова · демо-бот</div></div>
+<span class="badge">Демо MAX</span>
+<button id="restart" class="icon" title="Начать заново" aria-label="Начать заново"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.6 7M4 4v6h6"/></svg></button>
+</header>
+<section class="wall" aria-label="Переписка">
+<svg id="paper" width="100%" height="100%" aria-hidden="true">
+<defs><pattern id="tiles" width="310" height="245" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)" stroke-width="1.55">
+<g transform="translate(15 12) rotate(-8)"><path d="M1 1q9-2 17 4Q27-1 35 1v25q-8-2-17 3-8-5-17-3zM18 5v24M6 8l7 2m-7 4 7 2m10-6 7-2m-7 8 7-2"/></g>
+<path d="m108 21 5 9 10 2-8 7 2 10-9-5-9 5 2-10-8-7 10-2zM186 13l38 8-24 23-1-15-13-16 29 10-16 6m1 15 6-10"/>
+<g transform="translate(270 78) rotate(37)"><rect width="13" height="36" rx="2"/><path d="M0 34l6.5 13L13 34M0 7h13M5 10v21"/></g>
+<path d="M44 93l25-11 24 11-24 11zM54 98v10q15 10 30 0V98M91 95v13M170 112c-16-18 17-36 21-14 2 10-7 11-7 19h-11zM174 122h9m-7 4h5m-3-10v-10m-4-4 4 5 4-5M177 79v-6m19 16 5-4m-43 5-5-4"/>
+<g transform="translate(96 168) rotate(12)"><rect width="37" height="27" rx="3"/><path d="M-5 28h47l-3 5H-2zM13 10l-5 4 5 4m11-8 5 4-5 4m-4-10-4 12"/></g>
+<g transform="translate(203 199) rotate(-26)"><ellipse rx="25" ry="9"/><ellipse rx="25" ry="9" transform="rotate(60)"/><ellipse rx="25" ry="9" transform="rotate(120)"/><circle r="2"/></g>
+<path d="M16 189l14-33 13 33-14-6zM30 156l-1 27m219-24q11-11 19 0m-15 5q7-7 12 0m-7 5h1M63 212v12m-6-6h12M240 43v11m-5-5h10M125 122v11m-5-6h10M284 213l6-8 5 9-5-3z"/>
+<circle cx="145" cy="68" r="3"/><circle cx="158" cy="225" r="3"/><circle cx="305" cy="40" r="3"/><circle cx="62" cy="152" r="3"/>
+</pattern></defs><rect width="100%" height="100%" stroke="none" fill="url(#tiles)"/></svg>
+<div id="feed" role="log" tabindex="0" aria-label="История сообщений" aria-live="polite"></div>
+</section>
+<footer>
+<button id="topics" aria-label="Показать темы" title="Показать темы"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Меню</span></button>
+<textarea id="input" rows="1" autocomplete="off" spellcheck="false" maxlength="320" aria-label="Ваш вопрос" placeholder="Напишите сообщение…"></textarea>
+<button id="send" class="icon" disabled aria-label="Отправить" title="Отправить"><svg width="25" height="25" viewBox="0 0 24 24"><path d="m3 3 19 9-19 9 2-7 11-2-11-2z" stroke-width="1" fill="currentColor"/></svg></button>
+</footer>
+</main>
+<dialog aria-labelledby="confirm-title"><strong id="confirm-title">Начать разговор заново?</strong><p>История исчезнет с этого экрана. Сообщения хранятся только в открытой вкладке.</p><div class="row"><button id="cancel" autofocus>Отмена</button><button id="clear">Начать заново</button></div></dialog>
+<script>
+'use strict';
+const data={"name":"УГК им. И. И. Ползунова","source":"https://ugkp.ru/abitur/","currentYear":2027,"referenceYear":2026,"archive":true,"notice":"Условия приёма на 2027 год колледж планирует опубликовать весной. Пока доступны сведения за 2026 год.","intro":"Здравствуйте! Я помогу разобраться с поступлением в УГК им. И. И. Ползунова.","hint":"Выберите тему или напишите свой вопрос. Не присылайте личные данные и документы.","menu":["Приём 2027","Документы","Как подать","Сроки","Специальности","Бюджет и цены","Баллы","Общежитие","Контакты","Филиалы","Заочное","Рейтинг"],"fallback":"Точного ответа в справочнике нет. Попробуйте выбрать тему или обратитесь в комиссию через раздел «Остались вопросы?».","privacy":"Не присылайте в чат личные данные, номера и фотографии документов. Заявления здесь не принимаются. Задайте общий вопрос без личных данных.","cards":{"docs":"Для граждан РФ при личной подаче среди документов были паспорт, документ об образовании, СНИЛС, ИНН (оригиналы и копии), четыре цветные фотографии 3×4 и согласия. Для льгот и отдельных специальностей нужны дополнительные документы. При подаче через Госуслуги есть исключения. Полный список смотрите в разделе «Перечень необходимых документов».","med":"Медицинское заключение в перечне требовалось для 21.02.17 «Подземная разработка месторождений полезных ископаемых». Уточните требования своего года до прохождения осмотра.","apply":"Электронно можно было подать заявление через Госуслуги или личный кабинет абитуриента https://priem.egov66.ru/login . Достаточно одного способа. Выбирали одну специальность, изменить её можно было до конца приёма документов.","dates":"Приём начинался 20 июня. Основной срок для очной формы был до 15 августа, для заочной до 1 декабря. Для «Рекламы» действовали отдельные сроки до 10 августа очно и до 30 ноября заочно. Эти даты уже прошли.","study":"В Екатеринбурге были, например, строительство, машиностроение, металлургия, программирование, банковское дело, юриспруденция и реклама. Планы для 9 и 11 классов, форм обучения и филиалов различаются. На сайте выберите «Специальности» для своего города.","it":"Екатеринбург, очно после 9 класса. На 09.02.11 «Разработка и управление программным обеспечением» и 10.02.05 «Обеспечение информационной безопасности автоматизированных систем» было по 50 бюджетных мест, срок обучения 3 года 10 месяцев. Веб-разработка 09.02.09 была платной, 2 года 10 месяцев.","money":"В плане для каждой программы указано, есть ли бюджетные или платные места. Цены для поступавших в 2026 году смотрите в приказе о стоимости в разделе «Документы приёмной комиссии 2026 года». Стоимость следующего набора пока не подтверждена.","scores":"Выберите свою специальность в таблице «Средние баллы аттестата прошлых лет». Это ориентир. По среднему баллу нельзя определить проходной балл или гарантировать поступление.","scoreIt":"На программе 09.02.11 средний балл аттестата за 2026 год составил 4,68. Это не проходной балл.","scoreAd":"Для специальности 42.02.01 «Реклама» в 2026 году в таблице указано 6,36 с учётом аттестата и вступительного испытания. Это не проходной балл.","dorm":"В Екатеринбурге общежитие на Белинского закрыли на ремонт. На 2026/27 учебный год колледж указал вариант в общежитии № 4 УГЛТУ. В Кировграде есть общежитие филиала. Наличие свободных мест уточняйте в комиссии.","contact":"Екатеринбург, проспект Ленина, 28. Для очного отделения комиссия указала сообщения группы https://vk.ru/ugkp_professionalitet . Общий телефон колледжа +7 (343) 283-07-77. Расписание следующей кампании уточните перед поездкой.","branches":"Верхняя Пышма • Юбилейная, 3 • +7 (34368) 5-35-95\nКировград • Дзержинского, 12 • +7 (343) 344-27-82, доб. 951 или 954\nРевда • Азина, 81, каб. 309 • +7 (34397) 5-06-15\nПланы приёма по филиалам смотрите отдельно на сайте.","remote":"Заочное отделение в Екатеринбурге • проспект Ленина, 28, кабинет 129. Телефон +7 (343) 285-09-31, доб. 570, 571 или 572. Заочная форма была также в Верхней Пышме.","rank":"На странице колледжа откройте «Конкурсные списки. Рейтинг абитуриентов». Бот не проверяет личный статус и не принимает СНИЛС.","ad":"Для специальности 42.02.01 «Реклама» было творческое вступительное испытание. Порядок и критерии опубликованы в разделе «Вся информация для специальности „Реклама“»."},"aliases":{"dorm":["общежитие","где жить","иногородним","где поселиться","где остановиться"],"apply":["как поступить","как поступать","как поступить в колледж"],"contact":["как добраться","где вы","где вы находитесь","где находится колледж","как написать","номер комиссии"],"study":["куда идти","на кого учат","профессии","что есть после школы","какие есть факультеты"],"docs":["что брать","что принести","что нужно для поступления","что нужно чтобы поступить","какие нужны документы","что надо для поступления"],"dates":["до какого числа","когда можно подать документы","когда начинается прием","когда поступать"]}};
+const {source,notice,menu,cards}=data
+const ids=['year','docs','apply','dates','study','money','scores','dorm','contact','branches','remote','rank']
+if(!/^https:\/\/ugkp\.ru\//.test(source)||!Number.isInteger(data.currentYear)||!Number.isInteger(data.referenceYear)||typeof data.archive!=='boolean'||menu.length!==ids.length||new Set(menu).size!==ids.length||menu.some(t=>!t.trim()||t.length>30)||Object.values(cards).some(t=>!t.trim()||t.length>2500)||ids.slice(1).some(id=>!Object.hasOwn(cards,id))||Object.keys(data.aliases).some(id=>!Object.hasOwn(cards,id)))throw Error('Проверьте answers.json')
+const welcome = data.intro+'\n\n'+notice+'\n\n'+data.hint+'\n'+source
+const fallback=data.fallback+'\n'+source
+const privacy=data.privacy+'\n'+source
+function render(id       ){
+ if(id==='year')return notice+'\n'+source
+ const title=(data.archive?'Архив • ':'')+'Приём '+data.referenceYear
+ return Object.hasOwn(cards,id)?title+'\n'+cards[id]+'\n\n'+(data.archive?notice+'\n':'')+source:fallback
+}
+const rules                  =[
+ [/общеж|общаг|жиль|прожив|где жить|засел/,'dorm'],
+ [/медиц|медсправ|медосмотр|медкомисс/,'med'],
+ [/рейтинг|списк|статус|зачисл/,'rank'],
+ [/балл|проходн|конкурс аттест/,'scores'],
+ [/срок.*(пода|прием|докумен)|когда.*(под|прием|нач|зак|документ)|сроки|даты|когда.*комисси|до какого|дедлайн|какого числа/,'dates'],
+ [/пышм|ревд|кировград|филиал/,'branches'],
+ [/график|час[ыа]|расписани|адрес|телефон|позвон|контакт|связать|где наход|как добрат|как доех|режим работ/,'contact'],
+ [/какие документ|список документ|что (надо |нужно )?(принес|взять)|фото|паспорт|снилс|(?:^| )инн(?: |$)|справк|документ.*нуж/,'docs'],
+ [/госуслуг|подать|подач|заявлен|личный кабинет|сколько специальност/,'apply'],
+ [/стоит|стоим|цен[аыу]|оплат|платн/,'money'],
+ [/заоч/,'remote'],
+ [/программи|программн|програмирован|айти|информационн.*безопас|веб|09\.02\.11|10\.02\.05|09\.02\.09|(?:^| )(ит|it)( |$)/,'it'],
+ [/реклам|творческ|42\.02\.01/,'ad'],
+ [/бюджет|количество мест/,'money'],
+ [/специальност|професси|направлен|после (9|11|девят|одиннадц)|на кого|куда поступ/,'study'],
+ [/документ/,'docs']
+]
+async function answer(raw       , classify                             ){
+ const s=raw.trim().toLowerCase().replaceAll('ё','е').replace(/\s+/g,' ')
+ if(!s||/^(\/start|\/help|старт|меню|привет|здравствуйте|помощь)[!. ]*$/.test(s))return welcome
+ if(s.length>320||/@|(?:\d[\s().+-]*){7}|меня зовут|мои данные|мой (паспорт|снилс|инн)|https?:/.test(s.replace(/\b(?:09\.02\.11|10\.02\.05|09\.02\.09|42\.02\.01|21\.02\.17)\b/g,'код')))return privacy
+ const i=/^\d{1,2}$/.test(s)?Number(s)-1:menu.findIndex(x=>x.toLowerCase().replaceAll('ё','е')===s)
+ if(ids[i])return render(ids[i])
+ if(data.archive&&(s.includes(String(data.currentYear))||/следующ.*год/.test(s)))return render('year')
+ for(const [id,phrases] of Object.entries(data.aliases))if(phrases.includes(s.replace(/[?.!,]/g,'').trim()))return render(id)
+ if(/20\d\d/.test(s.replaceAll(String(data.referenceYear),'')))return fallback
+ if(/заоч/.test(s)&&/телефон|адрес|контакт|позвон/.test(s)&&!/пышм|ревд|кировград/.test(s))return render('remote')
+ if(/(пышм|ревд|кировград)/.test(s)&&/программ|бюджет|специальност|учиться/.test(s))return render('branches')
+ if(/документ|бумаг/.test(s)&&/зачисл|спис[ок]|перечень/.test(s))return render('docs')
+ if(/балл|проходн/.test(s)){
+  if(/реклам|42\.02\.01/.test(s))return render('scoreAd')
+  if(/программи|09\.02\.11/.test(s))return render('scoreIt')
+  return render('scores')
+ }
+ if(/(?:\b11\b(?!\.)|одиннадц)/.test(s.replaceAll('09.02.11',''))&&/программ|айти|веб|09\.02\.11/.test(s))return render('study')
+ for(const [re,id] of rules)if(re.test(s))return render(id)
+ if(s.includes('приемная комиссия'))return render('contact')
+ if(s.includes('прием')||s.includes('поступлен'))return render('year')
+ // Only transmit a fixed vocabulary, never raw messages, names or identifiers.
+ const allowed='хочу учиться поступить приехать приехали далеко жить ночевать поселиться комната койка иногородний иногородняя общага жилье подать отправить отправлять онлайн интернет заявление портал бумажки бумаги привезти принести оригинал копия аттестат оценки шанс шансы прохожу пройти деньги платить заплатить бесплатно плата учеба сумма рубли узнать число успеть опоздал опоздала заканчивается начинается лето август июнь сентябрь поговорить спросить написать звонить набрать номер почта приемная комиссия найти дорога добраться маршрут автобус остановка город города район другой дистанционно работать работаю совмещать удаленно учат выбрать профессия профессии профиль факультет факультеты компьютер компьютеры код сайты дизайнер рисовать рисунок экзамен экзамены испытания результаты прошел прошла приняли приказ проверить место места после школы девять одиннадцать'.split(' ')
+ const words=(s.match(/[а-я]+/g)||[]).filter(w=>allowed.includes(w)).slice(0,20)
+ if(classify&&words.length)try{return render(await classify(words.join(' ')))}catch{}
+ return fallback
+}
+
+
+const get=id=>document.getElementById(id)
+const feed=get('feed'), input=get('input'), send=get('send'), topics=get('topics'), panel=document.querySelector('dialog')
+const element=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;e.textContent=text||'';return e}
+const keyboard=element('div','')
+keyboard.id='choices'
+function bottom(){feed.scrollTop=feed.scrollHeight}
+function showMenu(focus=false){
+ keyboard.classList.toggle('expanded',focus)
+ more.textContent=focus?'Свернуть':'Все темы'
+ feed.append(keyboard)
+ bottom()
+ if(focus)keyboard.firstChild.focus({preventScroll:true})
+}
+function bubble(text,out=false){
+ const el=element('div','bubble fresh'+(out?' out':''))
+ if(out) el.textContent=text
+ else {
+  for(const part of text.split(/(https:\/\/[^\s]+)/g)){
+   if([source,'https://priem.egov66.ru/login','https://vk.ru/ugkp_professionalitet'].includes(part)){
+    const a=element('a','',part===source?'Сайт колледжа ↗':part.includes('vk.ru')?'Группа ВКонтакте ↗':'Кабинет абитуриента ↗')
+    a.href=part;a.target='_blank';a.rel='noopener noreferrer';el.append(a)
+   }else if(part.startsWith('Архив •')||part.startsWith('Приём ')){
+    const [title,...body]=part.split('\n');el.append(element('strong','',title),'\n'+body.join('\n'))
+   }else el.append(part)
+  }
+ }
+ const stamp=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})
+ el.append(element('time','',stamp+(out?'  ✓✓':'')))
+ feed.append(el)
+ return el
+}
+let busy=false,version=0
+function resize(){input.style.height='auto';input.style.height=Math.min(110,input.scrollHeight+2)+'px';send.disabled=busy||!input.value.trim()}
+function reset(){
+ version++;busy=false;input.value='';resize()
+ feed.replaceChildren(element('div','today','Сегодня'))
+ bubble(welcome);showMenu();feed.scrollTop=0
+}
+async function submit(q,typed=false){
+ if(!q||busy)return
+ const v=version
+ busy=true
+ if(typed)input.value=''
+ topics.disabled=true
+ resize();keyboard.remove()
+ const reply=await answer(q)
+ if(v!==version)return
+ bubble(reply===privacy?'[Сообщение скрыто]':q,true)
+ const wait=bubble('Печатает…');bottom()
+ setTimeout(()=>{
+  if(v!==version)return
+  wait.remove()
+  const b=bubble(reply)
+  busy=false;topics.disabled=false;resize()
+  if(reply===welcome||reply===fallback)showMenu()
+  bottom()
+  if(b.getBoundingClientRect().top<feed.getBoundingClientRect().top)feed.scrollTop+=b.getBoundingClientRect().top-feed.getBoundingClientRect().top-10
+  if(feed.childElementCount>83){feed.children[1].remove();feed.children[1].remove()}
+ },320)
+}
+for(const label of menu){
+ const btn=element('button','',label)
+ btn.onclick=()=>{submit(label);if(matchMedia('(pointer:fine)').matches)input.focus()}
+ keyboard.append(btn)
+}
+const more=element('button','','Все темы')
+more.id='more';more.onclick=()=>showMenu(!keyboard.classList.contains('expanded'))
+keyboard.append(more)
+topics.onclick=()=>{if(!busy)showMenu(true)}
+input.oninput=resize
+input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit(input.value.trim(),true)}}
+send.onclick=()=>{submit(input.value.trim(),true);input.focus()}
+get('restart').onclick=()=>panel.showModal()
+get('cancel').onclick=()=>panel.close()
+get('clear').onclick=()=>{panel.close();topics.disabled=false;reset()}
+reset()
+</script>
+</body></html>
