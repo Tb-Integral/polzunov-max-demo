@@ -74,7 +74,7 @@ footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}
  #choices:not(.expanded) button:nth-child(n+5):not(#more){display:none}
  #more{display:block;grid-column:span 2}
 }
-</style>
+#feed:focus-visible{outline-offset:-4px} textarea:focus-visible{outline:2px solid #124da8;outline-offset:1px} @media(max-width:360px){textarea{padding-inline:13px}} </style>
 </head>
 <body>
 <main aria-label="Демонстрация чата MAX">
@@ -99,8 +99,8 @@ footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 <div id="feed" role="log" tabindex="0" aria-label="История сообщений" aria-live="polite"></div>
 </section>
 <footer>
-<button id="topics" aria-label="Показать темы" title="Показать темы"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Меню</span></button>
-<textarea id="input" rows="1" autocomplete="off" spellcheck="false" maxlength="320" aria-label="Ваш вопрос" placeholder="Напишите сообщение…"></textarea>
+<button id="topics" aria-label="Меню — показать темы" title="Показать темы"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Меню</span></button>
+<textarea id="input" rows="1" autocomplete="off" spellcheck="false" maxlength="320" aria-label="Ваш вопрос" placeholder="Сообщение…"></textarea>
 <button id="send" class="icon" disabled aria-label="Отправить" title="Отправить"><svg width="25" height="25" viewBox="0 0 24 24"><path d="m3 3 19 9-19 9 2-7 11-2-11-2z" stroke-width="1" fill="currentColor"/></svg></button>
 </footer>
 </main>
