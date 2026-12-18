@@ -153,6 +153,12 @@ body{grid-template-columns:minmax(0,1fr)}
 .extra summary{cursor:pointer;min-height:44px;padding:11px 6px;color:#124fae;font-weight:600;border-radius:9px;transition:background .16s}
 .extra summary:hover{background:#edf4ff}
 .extra summary:active{background:#c9dfff;color:#103a78}
+.debugSwitch:hover{color:#124fae}.debugSwitch:active{color:#103a78;background:#e1eeff}
+.debugSwitch input:focus-visible{outline:2px solid #154fb9;outline-offset:3px}
+#debugHint{margin:-3px 0 5px 30px}
+.diagnostic{display:none}.diagnostics .diagnostic{display:inline}
+.aiNotice{font-size:13px}.diagnostics .aiNotice{display:block;margin-bottom:4px}
+#feed:not(.diagnostics) .meta:not(:has(.aiNotice)){border:0;padding:0}
 .extra[open]{border-bottom:1px solid #dfe8f3;padding-bottom:7px}
 .extra[open] .sectionName{margin-top:0}
 .where{margin-top:6px}
@@ -203,6 +209,8 @@ body{grid-template-columns:minmax(0,1fr)}
 <div class="heading">Проверить на примере</div>
 <div id="examples"></div>
 <button id="again" disabled>Повторить вопрос</button>
+<label class="switch debugSwitch"><input type="checkbox" id="diagnostics" autocomplete="off" aria-describedby="debugHint">Служебные подписи</label>
+<div class="fine" id="debugHint">Режим, источник и время ответа. Видны только в демо.</div>
 <label class="switch"><input type="checkbox" id="offline">Имитировать сбой ИИ</label>
 <div class="meter"><div>Запросы к ИИ<b id="count">0</b></div><div>Оценка ИИ<b>0 ₽</b></div></div>
 <p class="fine">Бесплатная модель на 18.12.2026. Счётчик ведётся в этой вкладке. Кнопки работают без ИИ.</p>
@@ -375,6 +383,13 @@ const modes=[
 let mode=1,last='',context='',pending=false,run=0,total=0,controller
 const aside=document.querySelector('aside'),mobile=matchMedia('(max-width:870px)')
 const offline=get('offline'),again=get('again')
+const diagnostics=get('diagnostics')
+diagnostics.checked=false
+diagnostics.onchange=()=>{
+ const atEnd=feed.scrollHeight-feed.clientHeight-feed.scrollTop<4
+ feed.classList.toggle('diagnostics',diagnostics.checked)
+ if(atEnd)bottom()
+}
 const buttons=(parent,label,fn,cls='')=>{
  const btn=element('button',cls,label)
  btn.onclick=fn
@@ -418,7 +433,12 @@ function state(){
 function show(text,actions=[],info='',opts=null){
  keyboard.remove();keyboard.replaceChildren()
  const el=bubble(text,false,opts)
- if(info){const meta=element('span','meta',info);meta.append(el.lastChild);el.append(meta)}
+ if(info){
+  const meta=element('span','meta','')
+  if(opts?.custom)meta.append(element('span','aiNotice','Ответ составлен ИИ. Сверьте данные с сайтом колледжа.'))
+  meta.append(element('span','diagnostic',info),el.lastChild)
+  el.append(meta)
+ }
  for(const [label,fn,cls] of actions)buttons(keyboard,label,()=>{
   if(pending)return
   bubble(label,true);fn()
@@ -510,7 +530,7 @@ async function ask(q,typed=false){
  const needs=mode>1||(mode===1&&!local)
  if(needs&&offline.checked)origin='Сбой ИИ (тест) · справочник'
  if(needs&&!offline.checked){
-  const wait=bubble('GigaChat подбирает ответ…');bottom()
+  const wait=bubble('Ищу информацию о поступлении…');bottom()
   controller=new AbortController()
   const timer=setTimeout(()=>controller.abort(),21000)
   try{
